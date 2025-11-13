@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="UTF-8">
+  <title>Fetch Testi</title>
+  <body style="font-family:sans-serif; text-align:center; margin-top:40px;">
+    <h2>Sunucudan gelen yanıt:</h2>
+    <pre id="cevap">(yükleniyor...)</pre>
+
+    <script>
+      fetch("https://sunucu.onrender.com")
+        .then(r => r.text())
+        .then(veri => {
+          document.getElementById("cevap").textContent = veri;
+        })
+        .catch(hata => {
+          document.getElementById("cevap").textContent = "Hata: " + hata;
+        });
+    </script>
+  </body>
+</html>
+

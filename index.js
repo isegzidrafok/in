@@ -1,11 +1,10 @@
-const http = require("http");
+const express = require("express");
+const app = express();
 
-const sunucu = http.createServer(function (istek, yanit) {
-  yanit.writeHead(200, { "Content-Type": "text/plain" });
-  yanit.end("Merhaba dünya! Bu Termux üzerinden çalışan bir Node.js sunucusudur!!\n");
+app.get("/", (req, res) => {
+  res.send("Merhaba dünhshshya!");
 });
 
-sunucu.listen(3000, function () {
-  console.log("Sunucu 3000 numaralı portta çalışıyor!");
+app.listen(3000, () => {
+  console.log("Sahhhhhhunucu 3000 numaralı portta çalışıyor");
 });
-
